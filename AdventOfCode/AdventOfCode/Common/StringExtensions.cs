@@ -4,6 +4,8 @@ namespace AdventOfCode.Common
 {
     public static class StringExtensions
     {
+        public static IEnumerable<T> SplitByNewline<T>(this string @this, Func<string, T> transform) =>
+            [.. @this.Split(["\r\n", "\r", "\n"], StringSplitOptions.RemoveEmptyEntries).Select(transform)];
         public static IEnumerable<(string, string, string)> Split3(this string @this, string recordSplit,
             string fieldSplit) =>
             @this.Split(recordSplit).Select(x => x.Split(fieldSplit)).Select(x => (x[0], x[1], x[2]));
